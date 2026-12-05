@@ -54,7 +54,7 @@ To build it yourself you need JDK 17 and the Android SDK:
 
 ## How the speed test works
 
-Download and upload run **sequentially** (never at the same time) so they don't compete for the same link. Each phase opens **several parallel connections** to Cloudflare's global CDN (`speed.cloudflare.com`) and sums the bytes transferred — a single connection to a distant server can't saturate a fast link, which is the classic reason a naive test under-reports high-speed connections. The rate is measured over a steady-state window **after discarding an initial warm-up** (TCP slow-start), so the ramp-up doesn't drag the number down.
+Download and upload run **sequentially** (never at the same time) so they don't compete for the same link. Each phase opens **several parallel connections** to Cloudflare's global CDN (`speed.cloudflare.com`) and sums the bytes transferred - a single connection to a distant server can't saturate a fast link, which is the classic reason a naive test under-reports high-speed connections. The rate is measured over a steady-state window **after discarding an initial warm-up** (TCP slow-start), so the ramp-up doesn't drag the number down.
 
 ## Measurement history (JSON)
 
@@ -79,4 +79,4 @@ Active
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT - see [LICENSE](LICENSE)
