@@ -39,7 +39,7 @@ Network88 is a network utility app that measures your connection quality and kee
 - Java, minSdk 21 / targetSdk 31
 - Material Components (dark theme, cards, circular progress)
 - AndroidX (AppCompat, ConstraintLayout, RecyclerView), View Binding
-- [OkHttp](https://square.github.io/okhttp/) for the multi-connection speed test
+- [OkHttp](https://github.com/square/okhttp) for the multi-connection speed test
 - `org.json` for local history persistence
 
 ## Getting started
