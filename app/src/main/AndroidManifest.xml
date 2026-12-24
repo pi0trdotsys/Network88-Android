@@ -16,8 +16,10 @@
             android:name="com.google.android.actions"
             android:resource="@xml/actions" />
 
+        <!-- Rotating or resizing keeps the screen, so a running test goes on. -->
         <activity
             android:name="com.example.network88.MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:theme="@style/Theme.NetworkAnalyzer.NoActionBar"
             android:exported="true">
             <intent-filter>

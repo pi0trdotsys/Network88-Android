@@ -9,6 +9,7 @@ import android.net.ConnectivityManager;
 import android.net.DhcpInfo;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.format.Formatter;
 import android.widget.Toast;
@@ -150,6 +151,9 @@ public class MainActivity extends AppCompatActivity {
             historyRepository.add(measurement);
 
             runOnUiThread(() -> {
+                if (binding == null) {
+                    return; // The screen was closed during the ping; the result is already in the history.
+                }
                 binding.textPingValue.setText(pingMs >= 0
                         ? String.format(Locale.US, "%.0f %s", pingMs, getString(R.string.unit_ms))
                         : getString(R.string.value_placeholder));
@@ -270,6 +274,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return; // Channels do not exist before Android 8.0.
+        }
         NotificationManager manager =
                 (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) {
