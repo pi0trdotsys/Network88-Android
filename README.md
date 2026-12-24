@@ -59,7 +59,7 @@ The app looks for a new version when you open it, at most every 6 hours. About o
 
 You can also check yourself with the **Updates** button on the main screen, where the history of changes is kept. An update and a speed test never run at the same time.
 
-Versions older than 2.2 can't update themselves. Install the new APK over the old one once. On Android older than 7.0 the app doesn't look for updates, so there you always do it this way.
+Versions older than 2.2 can't update themselves. Install the new APK over the old one once. On Android older than 7.1 the app doesn't look for updates, so there you always do it this way.
 
 ### Build from source
 

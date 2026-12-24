@@ -59,7 +59,7 @@ Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin. Raz na dobę sp
 
 Możesz też sprawdzić to samodzielnie przyciskiem **Aktualizacje** na ekranie głównym, gdzie zostaje historia zmian. Aktualizacja i test prędkości nigdy nie działają jednocześnie.
 
-Wersje starsze niż 2.2 nie umieją się aktualizować. Zainstaluj raz nowy plik APK na starą aplikację. Na Androidzie starszym niż 7.0 aplikacja nie szuka aktualizacji, więc tam robi się to zawsze w ten sposób.
+Wersje starsze niż 2.2 nie umieją się aktualizować. Zainstaluj raz nowy plik APK na starą aplikację. Na Androidzie starszym niż 7.1 aplikacja nie szuka aktualizacji, więc tam robi się to zawsze w ten sposób.
 
 ### Budowanie ze źródeł
 
