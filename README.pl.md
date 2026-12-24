@@ -27,11 +27,11 @@ Aplikacja jest po angielsku, więc nazwy z ekranu są tu podane z tłumaczeniem.
 |---|---|
 | <img src="docs/screenshots/home.png" width="240" alt="Ekran główny: okrągły wskaźnik z wynikiem 94,2 Mb/s, pobieranie, wysyłanie, ping, adres IP, maska podsieci i przycisk Run test again"> | <img src="docs/screenshots/history.png" width="240" alt="Historia pomiarów: lista wyników z datą, pobieraniem, wysyłaniem, pingiem, adresem IP i maską podsieci"> |
 
+*Na ekranach są przykładowe dane. Nowsze wersje mają na ekranie głównym także przycisk **Updates** (aktualizacje).*
+
 Powiadomienie po teście:
 
 <img src="docs/screenshots/notification.png" width="420" alt="Powiadomienie po angielsku: da się używać, ale wolno, pobieranie 9,9 Mb/s, wysyłanie 9,5 Mb/s, dotknij, żeby otworzyć Network88 i powtórzyć test">
-
-*Obrazy z emulatora, z przykładowymi danymi.*
 
 ## Funkcje
 

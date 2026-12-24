@@ -25,11 +25,11 @@ One button measures download, upload and ping in about 20 seconds. The test uses
 |---|---|
 | <img src="docs/screenshots/home.png" width="240" alt="Main screen: a round gauge with 94.2 Mbps, download, upload, ping, IP address, subnet mask and the Run test again button"> | <img src="docs/screenshots/history.png" width="240" alt="Measurement history: a list of results with the date, download, upload, ping, IP address and subnet mask"> |
 
+*The screens show sample data. Newer versions also have an **Updates** button on the main screen.*
+
 The notification after a test:
 
 <img src="docs/screenshots/notification.png" width="420" alt="Notification: Usable, but slow, 9.9 Mbps down, 9.5 Mbps up, tap to open Network88 and test again">
-
-*Pictures from an emulator, with sample data.*
 
 ## Features
 
