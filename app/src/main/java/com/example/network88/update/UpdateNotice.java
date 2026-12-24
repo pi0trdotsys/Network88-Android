@@ -80,7 +80,8 @@ public final class UpdateNotice {
      * when the user does not know the app yet. Never when they have already refused notifications from this app.
      */
     public static boolean offerDue(Context c) {
-        if (Build.VERSION.SDK_INT < 33 || status(c) != Status.BLOCKED || AppUpdater.busy()) return false;
+        if (Build.VERSION.SDK_INT < 33 || c.getApplicationInfo().targetSdkVersion < 33 // for such apps Android asks by itself
+            || status(c) != Status.BLOCKED || AppUpdater.busy()) return false;
         SharedPreferences p = prefs(c);
         if (p.getBoolean(KEY_OFFERED, false) || (p.getInt(KEY_OPENS, 0) < 2 && !AppUpdater.wasUpdated(c))) return false;
         Activity activity = activity(c);
@@ -105,7 +106,8 @@ public final class UpdateNotice {
         if (activity == null) return;
         channel(c); // for apps made for Android 12 and older, Android asks by itself when it sees the first channel
         SharedPreferences p = prefs(c);
-        boolean canAsk = Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(PERMISSION) != PackageManager.PERMISSION_GRANTED
+        boolean canAsk = Build.VERSION.SDK_INT >= 33 && c.getApplicationInfo().targetSdkVersion >= 33
+            && c.checkSelfPermission(PERMISSION) != PackageManager.PERMISSION_GRANTED
             && (!p.getBoolean(KEY_ASKED, false) || activity.shouldShowRequestPermissionRationale(PERMISSION));
         if (canAsk) {
             p.edit().putBoolean(KEY_ASKED, true).putBoolean(KEY_OFFERED, true).apply();
