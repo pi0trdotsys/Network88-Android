@@ -22,6 +22,9 @@ import com.example.network88.data.HistoryRepository;
 import com.example.network88.data.Measurement;
 import com.example.network88.databinding.ActivityMainBinding;
 import com.example.network88.speedtest.SpeedTestManager;
+import com.example.network88.update.AppUpdater;
+import com.example.network88.update.UpdateDialogs;
+import com.example.network88.update.UpdateTexts;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -44,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private SpeedTestManager speedTestManager;
     private HistoryRepository historyRepository;
+    private UpdateDialogs updates;
     private final ExecutorService backgroundExecutor = Executors.newSingleThreadExecutor();
 
     @Override
@@ -59,6 +63,9 @@ public class MainActivity extends AppCompatActivity {
         binding.runButton.setOnClickListener(v -> startTest());
         binding.historyButton.setOnClickListener(v ->
                 startActivity(new Intent(this, HistoryActivity.class)));
+
+        updates = new UpdateDialogs(this, new UpdateTexts(false)); // English, like the rest of the app.
+        binding.updatesButton.setOnClickListener(v -> updates.open());
 
         restoreLastResult();
 
@@ -170,6 +177,9 @@ public class MainActivity extends AppCompatActivity {
     private void setTestingUi(boolean testing) {
         binding.runButton.setEnabled(!testing);
         binding.runButton.setAlpha(testing ? 0.55f : 1f);
+        binding.updatesButton.setEnabled(!testing);
+        binding.updatesButton.setAlpha(testing ? 0.55f : 1f);
+        AppUpdater.setBusy(testing); // A download would spoil the result, and installing would end the test.
     }
 
     /** Pushes a value into the hero gauge, mapping the rate onto the arc (log scale). */
@@ -331,6 +341,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        updates.detach();
+        AppUpdater.setBusy(false);
         if (speedTestManager != null) {
             speedTestManager.shutdown();
         }

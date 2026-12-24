@@ -318,5 +318,18 @@
             app:icon="@drawable/ic_history"
             app:iconGravity="textStart"
             app:iconTint="@color/text_secondary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/updatesButton"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/updates"
+            android:textAllCaps="false"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            app:icon="@drawable/ic_update"
+            app:iconGravity="textStart"
+            app:iconTint="@color/text_secondary" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
