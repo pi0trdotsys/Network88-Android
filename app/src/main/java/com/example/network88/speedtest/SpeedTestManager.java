@@ -4,6 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.VisibleForTesting;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -52,8 +53,10 @@ public class SpeedTestManager {
     // __down caps the byte count (100MB+ returns 403), so each request pulls a
     // bounded chunk and every stream loops requests to stay saturated.
     private static final long CHUNK_BYTES = 50_000_000L;
-    private static final String DOWNLOAD_URL = "https://speed.cloudflare.com/__down?bytes=" + CHUNK_BYTES;
-    private static final String UPLOAD_URL = "https://speed.cloudflare.com/__up";
+
+    /** Unit tests change this so that they never use the real server. */
+    @VisibleForTesting
+    public static String server = "https://speed.cloudflare.com";
 
     private static final int DOWNLOAD_STREAMS = 6;
     private static final int UPLOAD_STREAMS = 4;
@@ -71,15 +74,29 @@ public class SpeedTestManager {
 
     private final ExecutorService orchestrator = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final String downloadUrl = server + "/__down?bytes=" + CHUNK_BYTES;
+    private final String uploadUrl = server + "/__up";
+
+    /** Only touched on the main thread, like the listener itself. */
+    private boolean closed;
 
     public void start(@NonNull final Listener listener) {
         orchestrator.execute(() -> {
             try {
                 double download = measure(Phase.DOWNLOAD, DOWNLOAD_STREAMS, listener);
                 double upload = measure(Phase.UPLOAD, UPLOAD_STREAMS, listener);
-                mainHandler.post(() -> listener.onFinished(download, upload));
+                deliver(() -> listener.onFinished(download, upload));
             } catch (final MeasureException e) {
-                mainHandler.post(() -> listener.onError(e.phase, e.getMessage()));
+                deliver(() -> listener.onError(e.phase, e.getMessage()));
+            }
+        });
+    }
+
+    /** Runs a listener call on the main thread, unless the screen is gone by then. */
+    private void deliver(Runnable callback) {
+        mainHandler.post(() -> {
+            if (!closed) {
+                callback.run();
             }
         });
     }
@@ -132,21 +149,22 @@ public class SpeedTestManager {
                 }
             }
 
-            running.set(false);
-            for (Call call : calls) {
-                call.cancel();
-            }
-            pool.shutdownNow();
-
             if (!anyData.get()) {
                 throw new MeasureException(phase, "Could not reach the test server");
             }
             return round2(mbps);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            running.set(false);
-            pool.shutdownNow();
             throw new MeasureException(phase, "Test interrupted");
+        } finally {
+            // Also after an interruption: a closed screen must not keep using the connection.
+            running.set(false);
+            synchronized (calls) {
+                for (Call call : calls) {
+                    call.cancel();
+                }
+            }
+            pool.shutdownNow();
         }
     }
 
@@ -157,8 +175,8 @@ public class SpeedTestManager {
         while (running.get()) {
             try {
                 Request request = phase == Phase.DOWNLOAD
-                        ? new Request.Builder().url(DOWNLOAD_URL).build()
-                        : new Request.Builder().url(UPLOAD_URL)
+                        ? new Request.Builder().url(downloadUrl).build()
+                        : new Request.Builder().url(uploadUrl)
                         .post(uploadBody(bytes, running, anyData)).build();
 
                 Call call = client.newCall(request);
@@ -231,10 +249,12 @@ public class SpeedTestManager {
 
     private void emitProgress(final Listener listener, final Phase phase,
                               final float percent, final double mbps) {
-        mainHandler.post(() -> listener.onProgress(phase, percent, mbps));
+        deliver(() -> listener.onProgress(phase, percent, mbps));
     }
 
+    /** Stops a running test. Call it on the main thread; the listener is not called afterwards. */
     public void shutdown() {
+        closed = true;
         orchestrator.shutdownNow();
     }
 

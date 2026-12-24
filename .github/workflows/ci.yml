@@ -27,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - name: Build
+      - name: Test, lint and build
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew testDebugUnitTest lintDebug assembleDebug --stacktrace
