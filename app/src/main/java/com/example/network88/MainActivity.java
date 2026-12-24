@@ -12,6 +12,7 @@ import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.format.Formatter;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -64,8 +65,12 @@ public class MainActivity extends AppCompatActivity {
         binding.historyButton.setOnClickListener(v ->
                 startActivity(new Intent(this, HistoryActivity.class)));
 
-        updates = new UpdateDialogs(this, new UpdateTexts(false)); // English, like the rest of the app.
-        binding.updatesButton.setOnClickListener(v -> updates.open());
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            updates = new UpdateDialogs(this, new UpdateTexts(false)); // English, like the rest of the app.
+            binding.updatesButton.setOnClickListener(v -> updates.open());
+        } else {
+            binding.updatesButton.setVisibility(View.GONE); // The updater uses a call added in Android 7.0.
+        }
 
         restoreLastResult();
 
@@ -107,6 +112,10 @@ public class MainActivity extends AppCompatActivity {
     private void startTest() {
         if (!isOnline()) {
             Toast.makeText(this, R.string.error_offline, Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (updateInProgress()) {
+            updates.open(); // Its download would spoil the result, and the installation would end the test.
             return;
         }
         setTestingUi(true);
@@ -180,6 +189,11 @@ public class MainActivity extends AppCompatActivity {
         binding.updatesButton.setEnabled(!testing);
         binding.updatesButton.setAlpha(testing ? 0.55f : 1f);
         AppUpdater.setBusy(testing); // A download would spoil the result, and installing would end the test.
+    }
+
+    private static boolean updateInProgress() {
+        AppUpdater.Phase phase = AppUpdater.state().phase;
+        return phase == AppUpdater.Phase.DOWNLOADING || phase == AppUpdater.Phase.INSTALLING;
     }
 
     /** Pushes a value into the hero gauge, mapping the rate onto the arc (log scale). */
@@ -341,7 +355,9 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        updates.detach();
+        if (updates != null) {
+            updates.detach();
+        }
         AppUpdater.setBusy(false);
         if (speedTestManager != null) {
             speedTestManager.shutdown();

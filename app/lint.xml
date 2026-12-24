@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- The shared updater uses it only on Android 7.0 and newer: MainActivity does not start it on older versions. -->
+    <issue id="NewApi">
+        <ignore regexp="URLConnection#getContentLengthLong" />
+    </issue>
+</lint>

@@ -61,7 +61,7 @@ Download and upload run **sequentially** (never at the same time) so they don't 
 
 ## Updates
 
-When the app opens, at most every six hours, it reads the public list of this repository's releases. If there is a newer one, it shows everything that changed since the installed version, downloads the APK, checks its size, SHA-256, package, version and signature, and hands it to Android's installer. Nothing about you or your measurements is sent. The descriptions come from [CHANGELOG.md](CHANGELOG.md).
+When the app opens, at most every six hours, it reads the public list of this repository's releases. If there is a newer one, it shows everything that changed since the installed version, downloads the APK, checks its size, SHA-256, package, version and signature, and hands it to Android's installer. An update and a speed test never run at the same time. On Android older than 7.0 the app does not look for updates. Nothing about you or your measurements is sent. The descriptions come from [CHANGELOG.md](CHANGELOG.md).
 
 ## Measurement history (JSON)
 
