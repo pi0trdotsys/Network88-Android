@@ -30,9 +30,8 @@ public class RotationTest {
         instrumentation.runOnMainSync(() -> activity.findViewById(R.id.runButton).performClick());
         Thread.sleep(2_000);
 
-        rotate(activity, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-        assertEquals(Configuration.ORIENTATION_LANDSCAPE, activity.getResources().getConfiguration().orientation);
-        rotate(activity, ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        rotate(activity, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE);
+        rotate(activity, ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT);
 
         assertFalse("the screen was not closed", activity.isDestroyed());
         assertFalse("the test is still running", activity.findViewById(R.id.runButton).isEnabled());
@@ -44,8 +43,11 @@ public class RotationTest {
         instrumentation.runOnMainSync(activity::finish);
     }
 
-    private void rotate(Activity activity, int orientation) throws InterruptedException {
-        instrumentation.runOnMainSync(() -> activity.setRequestedOrientation(orientation));
-        Thread.sleep(1_500);
+    private void rotate(Activity activity, int requested, int expected) throws InterruptedException {
+        instrumentation.runOnMainSync(() -> activity.setRequestedOrientation(requested));
+        for (int i = 0; i < 40 && activity.getResources().getConfiguration().orientation != expected; i++) {
+            Thread.sleep(200);
+        }
+        assertEquals("the screen has turned", expected, activity.getResources().getConfiguration().orientation);
     }
 }
