@@ -1,5 +1,6 @@
 package com.example.network88;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,14 +14,11 @@ import com.example.network88.data.Measurement;
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 /** Renders the list of stored {@link Measurement}s. */
 public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHolder> {
 
     private final List<Measurement> items;
-    private final DateFormat dateFormat =
-            DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
 
     public HistoryAdapter(@NonNull List<Measurement> items) {
         this.items = items;
@@ -37,13 +35,15 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Measurement m = items.get(position);
-        holder.date.setText(dateFormat.format(new Date(m.getTimestamp())));
-        holder.download.setText(String.format(Locale.US, "%.1f Mbps", m.getDownloadMbps()));
-        holder.upload.setText(String.format(Locale.US, "%.1f Mbps", m.getUploadMbps()));
+        Context context = holder.itemView.getContext();
+        holder.date.setText(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT,
+                context.getResources().getConfiguration().locale).format(new Date(m.getTimestamp())));
+        holder.download.setText(context.getString(R.string.speed, AppLanguage.decimal(context, m.getDownloadMbps())));
+        holder.upload.setText(context.getString(R.string.speed, AppLanguage.decimal(context, m.getUploadMbps())));
         holder.ping.setText(m.getPingMs() >= 0
-                ? String.format(Locale.US, "%.0f ms", m.getPingMs())
-                : "—");
-        holder.ip.setText(String.format(Locale.US, "IP %s · Mask %s",
+                ? context.getString(R.string.ping_time, AppLanguage.whole(context, m.getPingMs()))
+                : context.getString(R.string.value_placeholder));
+        holder.ip.setText(context.getString(R.string.history_address,
                 emptyToDash(m.getIpAddress()), emptyToDash(m.getSubnetMask())));
     }
 

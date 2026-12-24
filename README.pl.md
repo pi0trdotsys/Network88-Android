@@ -19,19 +19,17 @@
 
 Jeden przycisk mierzy pobieranie, wysyłanie i ping w około 20 sekund. Test używa kilku połączeń naraz, więc na szybkim łączu nie zaniża wyniku. Każdy wynik trafia do historii zapisanej tylko w telefonie.
 
-Aplikacja jest po angielsku, więc nazwy z ekranu są tu podane z tłumaczeniem.
-
 ## Zrzuty ekranu
 
 | Wynik testu | Historia |
 |---|---|
-| <img src="docs/screenshots/home.png" width="240" alt="Ekran główny: okrągły wskaźnik z wynikiem 94,2 Mb/s, pobieranie, wysyłanie, ping, adres IP, maska podsieci i przycisk Run test again"> | <img src="docs/screenshots/history.png" width="240" alt="Historia pomiarów: lista wyników z datą, pobieraniem, wysyłaniem, pingiem, adresem IP i maską podsieci"> |
+| <img src="docs/screenshots/pl/home.png" width="240" alt="Ekran główny: okrągły wskaźnik z wynikiem 94,2 Mb/s, pobieranie, wysyłanie, ping, adres IP, maska podsieci i przycisk Powtórz test"> | <img src="docs/screenshots/pl/history.png" width="240" alt="Historia pomiarów: lista wyników z datą, pobieraniem, wysyłaniem, pingiem, adresem IP i maską podsieci"> |
 
-*Na ekranach są przykładowe dane. Nowsze wersje mają na ekranie głównym także przycisk **Updates** (aktualizacje).*
+*Na ekranach są przykładowe dane.*
 
 Powiadomienie po teście:
 
-<img src="docs/screenshots/notification.png" width="420" alt="Powiadomienie po angielsku: da się używać, ale wolno, pobieranie 9,9 Mb/s, wysyłanie 9,5 Mb/s, dotknij, żeby otworzyć Network88 i powtórzyć test">
+<img src="docs/screenshots/pl/notification.png" width="420" alt="Powiadomienie: da się używać, ale wolno, pobieranie 9,9 Mb/s, wysyłanie 9,5 Mb/s, dotknij, żeby otworzyć Network88 i powtórzyć test">
 
 ## Funkcje
 
@@ -41,6 +39,7 @@ Powiadomienie po teście:
 - **Ocena prostymi słowami:** powiadomienie po teście mówi, czy połączenie jest szybkie, czy wolne, a po dotknięciu otwiera aplikację.
 - **Historia:** 100 ostatnich wyników z datą. Ostatni widać na ekranie od razu po otwarciu aplikacji.
 - **Test, który nie przepada:** trwa dalej, gdy obrócisz telefon.
+- **Po polsku i po angielsku:** aplikacja bierze język z telefonu, a przyciskiem **Język** wybierzesz go sam.
 - **Aktualizacje z wnętrza aplikacji:** najpierw widzisz wszystkie zmiany, potem aplikacja pobiera, sprawdza i instaluje nową wersję.
 
 ## Jak zacząć
@@ -50,15 +49,15 @@ Powiadomienie po teście:
 1. Na telefonie z Androidem 5 lub nowszym pobierz `Network88-<wersja>.apk` z [najnowszego wydania](https://github.com/pi0trdotsys/Network88-Android/releases/latest).
 2. Otwórz plik. Android zapyta, czy przeglądarka może instalować aplikacje; zezwól i potwierdź.
 3. Na nowych telefonach instalację może zatrzymać Google Play Protect, bo aplikację zbudowano dla starszego Androida. Jeśli ufasz temu projektowi, wybierz **Więcej szczegółów**, a potem **Zainstaluj mimo to**.
-4. Otwórz aplikację i dotknij **Run speed test** (uruchom test prędkości).
+4. Otwórz aplikację i dotknij **Uruchom test prędkości**.
 
 Test przez około 20 sekund wykorzystuje całe łącze. Przy 100 Mb/s samo pobieranie to około 125 MB, więc uważaj na dane komórkowe.
 
 ### Aktualizacja
 
-Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin. Raz na dobę sprawdza też w tle, także gdy nikt jej nie otwiera, i wysyła jedno powiadomienie na wersję: z listą zmian i przyciskiem **Zaktualizuj**. Powiadomienia wyłączysz polem w oknie **Updates** (aktualizacje). Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy Network88 może instalować aplikacje. Historia zostaje, a po aktualizacji aplikacja raz pokazuje, co nowego.
+Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin. Raz na dobę sprawdza też w tle, także gdy nikt jej nie otwiera, i wysyła jedno powiadomienie na wersję: z listą zmian i przyciskiem **Zaktualizuj**. Powiadomienia wyłączysz polem w oknie **Aktualizacje**. Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy Network88 może instalować aplikacje. Historia zostaje, a po aktualizacji aplikacja raz pokazuje, co nowego.
 
-Możesz też sprawdzić to samodzielnie przyciskiem **Updates** (aktualizacje) na ekranie głównym, gdzie zostaje historia zmian. Aktualizacja i test prędkości nigdy nie działają jednocześnie.
+Możesz też sprawdzić to samodzielnie przyciskiem **Aktualizacje** na ekranie głównym, gdzie zostaje historia zmian. Aktualizacja i test prędkości nigdy nie działają jednocześnie.
 
 Wersje starsze niż 2.2 nie umieją się aktualizować. Zainstaluj raz nowy plik APK na starą aplikację. Na Androidzie starszym niż 7.0 aplikacja nie szuka aktualizacji, więc tam robi się to zawsze w ten sposób.
 
@@ -86,15 +85,15 @@ Skala wskaźnika jest logarytmiczna, pełna przy 1000 Mb/s. Ocena zależy tylko 
 
 | Pobieranie | Ocena |
 |---|---|
-| od 150 Mb/s | ⚡ Blazing fast connection (błyskawiczne połączenie) |
-| od 50 Mb/s | 🚀 Fast connection (szybkie połączenie) |
-| od 15 Mb/s | ✅ Solid connection (solidne połączenie) |
-| od 5 Mb/s | 🐢 Usable, but slow (da się używać, ale wolno) |
-| poniżej 5 Mb/s | ⚠️ Very slow connection (bardzo wolne połączenie) |
+| od 150 Mb/s | ⚡ Błyskawiczne połączenie |
+| od 50 Mb/s | 🚀 Szybkie połączenie |
+| od 15 Mb/s | ✅ Solidne połączenie |
+| od 5 Mb/s | 🐢 Da się używać, ale wolno |
+| poniżej 5 Mb/s | ⚠️ Bardzo wolne połączenie |
 
 ## Plik historii
 
-Aplikacja trzyma wyniki w pliku `measurements.json` w swojej prywatnej pamięci, od najnowszego, najwyżej 100. **Clear history** (wyczyść historię) w menu ekranu historii usuwa wszystkie. Jeden wpis wygląda tak:
+Aplikacja trzyma wyniki w pliku `measurements.json` w swojej prywatnej pamięci, od najnowszego, najwyżej 100. **Wyczyść historię** w menu ekranu historii usuwa wszystkie. Jeden wpis wygląda tak:
 
 ```json
 {
@@ -129,6 +128,7 @@ Kod jest w `app/src/main/java/com/example/network88/`.
 | Plik lub folder | Co robi |
 |---|---|
 | `MainActivity.java` | ekran główny, ping, adres i powiadomienie |
+| `AppLanguage.java`, `res/values/`, `res/values-pl/` | język oraz teksty po angielsku i po polsku |
 | `SpeedGaugeView.java` | wskaźnik |
 | `speedtest/` | test prędkości |
 | `data/` | wyniki i plik historii |
@@ -136,7 +136,7 @@ Kod jest w `app/src/main/java/com/example/network88/`.
 | `update/` | aktualizacje z wnętrza aplikacji |
 | [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji, po angielsku; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
 
-Pierwsze polecenie uruchamia testy i Android Lint; GitHub Actions robi to samo przy każdej zmianie. Drugie wymaga podłączonego, odblokowanego telefonu albo emulatora z internetem i obraca też ekran w trakcie prawdziwego testu:
+Pierwsze polecenie uruchamia testy, także ten, że każdy tekst jest w obu językach, i Android Lint; GitHub Actions robi to samo przy każdej zmianie. Drugie wymaga podłączonego, odblokowanego telefonu albo emulatora z internetem i obraca też ekran w trakcie prawdziwego testu:
 
 ```sh
 ./gradlew testDebugUnitTest lintDebug
@@ -149,7 +149,6 @@ Pierwsze polecenie uruchamia testy i Android Lint; GitHub Actions robi to samo p
 
 Aktywny. Znane ograniczenia:
 
-- Interfejs jest tylko po angielsku.
 - Na nowych telefonach instalację może zablokować Play Protect, bo aplikację zbudowano dla Androida 12.
 - Na Androidzie od 5.0 do 7.1 aplikację sprawdzono tylko w testach automatycznych, nie na telefonie.
 - Adres IP i maska podsieci pojawiają się tylko przy połączeniu przez Wi-Fi.

@@ -32,8 +32,8 @@ public class SpeedTestManagerTest {
         }
 
         @Override
-        public void onError(SpeedTestManager.Phase phase, String message) {
-            reports.add("error: " + message);
+        public void onError(SpeedTestManager.Phase phase, SpeedTestManager.Problem problem) {
+            reports.add("error: " + problem);
         }
     };
 

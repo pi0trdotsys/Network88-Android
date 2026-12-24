@@ -23,13 +23,13 @@ One button measures download, upload and ping in about 20 seconds. The test uses
 
 | Test result | History |
 |---|---|
-| <img src="docs/screenshots/home.png" width="240" alt="Main screen: a round gauge with 94.2 Mbps, download, upload, ping, IP address, subnet mask and the Run test again button"> | <img src="docs/screenshots/history.png" width="240" alt="Measurement history: a list of results with the date, download, upload, ping, IP address and subnet mask"> |
+| <img src="docs/screenshots/en/home.png" width="240" alt="Main screen: a round gauge with 94.2 Mbps, download, upload, ping, IP address, subnet mask and the Run test again button"> | <img src="docs/screenshots/en/history.png" width="240" alt="Measurement history: a list of results with the date, download, upload, ping, IP address and subnet mask"> |
 
-*The screens show sample data. Newer versions also have an **Updates** button on the main screen.*
+*The screens show sample data.*
 
 The notification after a test:
 
-<img src="docs/screenshots/notification.png" width="420" alt="Notification: Usable, but slow, 9.9 Mbps down, 9.5 Mbps up, tap to open Network88 and test again">
+<img src="docs/screenshots/en/notification.png" width="420" alt="Notification: Usable, but slow, 9.9 Mbps down, 9.5 Mbps up, tap to open Network88 and test again">
 
 ## Features
 
@@ -39,6 +39,7 @@ The notification after a test:
 - **A verdict in plain words:** the notification after a test says whether the connection is fast or slow, and opens the app when you tap it.
 - **History:** the 100 most recent results with the date. The last one is on the screen as soon as you open the app.
 - **A test that isn't lost:** it keeps running when you rotate the phone.
+- **Polish and English:** the app follows the language of your phone, and the **Language** button lets you choose one yourself.
 - **Updates from inside the app:** you see every change first, then the app downloads, checks and installs the new version.
 
 ## Getting started
@@ -127,6 +128,7 @@ The code is in `app/src/main/java/com/example/network88/`.
 | File or folder | What it does |
 |---|---|
 | `MainActivity.java` | the main screen, the ping, the address and the notification |
+| `AppLanguage.java`, `res/values/`, `res/values-pl/` | the language and the texts in English and Polish |
 | `SpeedGaugeView.java` | the gauge |
 | `speedtest/` | the speed test |
 | `data/` | the results and the history file |
@@ -134,7 +136,7 @@ The code is in `app/src/main/java/com/example/network88/`.
 | `update/` | updates from inside the app |
 | [`CHANGELOG.md`](CHANGELOG.md) | changes in every version; the app shows the same text before and after an update |
 
-The first command runs the tests and Android Lint; GitHub Actions does the same for every change. The second one needs a connected, unlocked phone or an emulator with internet access and also rotates the screen during a real test:
+The first command runs the tests, also that every text exists in both languages, and Android Lint; GitHub Actions does the same for every change. The second one needs a connected, unlocked phone or an emulator with internet access and also rotates the screen during a real test:
 
 ```sh
 ./gradlew testDebugUnitTest lintDebug
@@ -147,7 +149,6 @@ To release a version, raise `versionName` and `versionCode` in `app/build.gradle
 
 Active. Known limitations:
 
-- The interface is only in English.
 - Play Protect may block the installation on new phones, because the app was built for Android 12.
 - On Android 5.0 to 7.1 the app was checked only in automated tests, not on a phone.
 - The IP address and the subnet mask appear only on Wi-Fi.
