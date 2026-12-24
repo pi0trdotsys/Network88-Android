@@ -33,6 +33,7 @@ Network88 is a network utility app that measures your connection quality and kee
 - **Measurement history** persisted locally as JSON, viewable in-app
 - Restores your **last result** on launch so the screen is never empty
 - Result notification with a **connection-quality verdict** and one-tap reopen
+- **Updates from inside the app**, always with the full list of changes, including those of skipped versions
 
 ## Tech stack
 
@@ -52,9 +53,15 @@ To build it yourself you need JDK 17 and the Android SDK:
 ./gradlew :app:assembleDebug
 ```
 
+CI also runs the unit tests and lint: `./gradlew testDebugUnitTest lintDebug`. `RotationTest` needs a phone: `./gradlew connectedDebugAndroidTest`.
+
 ## How the speed test works
 
 Download and upload run **sequentially** (never at the same time) so they don't compete for the same link. Each phase opens **several parallel connections** to Cloudflare's global CDN (`speed.cloudflare.com`) and sums the bytes transferred - a single connection to a distant server can't saturate a fast link, which is the classic reason a naive test under-reports high-speed connections. The rate is measured over a steady-state window **after discarding an initial warm-up** (TCP slow-start), so the ramp-up doesn't drag the number down.
+
+## Updates
+
+When the app opens, at most every six hours, it reads the public list of this repository's releases. If there is a newer one, it shows everything that changed since the installed version, downloads the APK, checks its size, SHA-256, package, version and signature, and hands it to Android's installer. An update and a speed test never run at the same time. On Android older than 7.0 the app does not look for updates. Nothing about you or your measurements is sent. The descriptions come from [CHANGELOG.md](CHANGELOG.md).
 
 ## Measurement history (JSON)
 

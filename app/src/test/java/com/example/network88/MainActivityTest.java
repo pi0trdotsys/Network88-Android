@@ -1,12 +1,17 @@
 package com.example.network88;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+import static org.robolectric.util.ReflectionHelpers.ClassParameter.from;
 
 import android.content.res.Configuration;
 import android.view.View;
 
 import com.example.network88.speedtest.SpeedTestManager;
+import com.example.network88.update.AppUpdater;
+import com.example.network88.update.UpdateFeed;
 
 import org.junit.After;
 import org.junit.Before;
@@ -16,7 +21,12 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.util.ReflectionHelpers;
+
+import java.util.Collections;
+import java.util.List;
 
 /** The main screen must survive everything that can happen while a speed test is running. */
 @RunWith(RobolectricTestRunner.class)
@@ -64,6 +74,39 @@ public class MainActivityTest {
     @Config(sdk = 25)
     public void opensOnAndroid71() {
         Robolectric.buildActivity(MainActivity.class).setup().pause().stop().destroy();
+    }
+
+    /** Only the updates are missing there: they use a call added in Android 7.0. */
+    @Test
+    @Config(sdk = 23)
+    public void opensOnAndroid6WithoutUpdates() {
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
+
+        assertEquals(View.GONE, screen.get().findViewById(R.id.updatesButton).getVisibility());
+        screen.pause().stop().destroy();
+    }
+
+    /** The download would spoil the result, and the installation closes the app. */
+    @Test
+    public void aTestDoesNotStartWhileAnUpdateIsComingDown() {
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
+        AppUpdater.State before = AppUpdater.state();
+        setUpdateState(ReflectionHelpers.callConstructor(AppUpdater.State.class,
+                from(AppUpdater.Phase.class, AppUpdater.Phase.DOWNLOADING), from(UpdateFeed.Release.class, null),
+                from(List.class, Collections.emptyList()), from(int.class, 40), from(AppUpdater.Problem.class, null)));
+        try {
+            runButton(screen).performClick();
+
+            assertTrue("no test has started", runButton(screen).isEnabled());
+            assertTrue("the update window is open", ShadowAlertDialog.getLatestAlertDialog().isShowing());
+        } finally {
+            setUpdateState(before);
+            screen.pause().stop().destroy();
+        }
+    }
+
+    private static void setUpdateState(AppUpdater.State state) {
+        ReflectionHelpers.setStaticField(AppUpdater.class, "state", state);
     }
 
     private static ActivityController<MainActivity> openAndStartTest() {
