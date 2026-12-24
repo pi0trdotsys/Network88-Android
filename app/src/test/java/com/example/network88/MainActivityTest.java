@@ -2,10 +2,13 @@ package com.example.network88;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
+import static org.robolectric.Shadows.shadowOf;
 import static org.robolectric.util.ReflectionHelpers.ClassParameter.from;
 
+import android.Manifest;
 import android.content.res.Configuration;
 import android.view.View;
 
@@ -21,6 +24,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowActivity;
 import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.util.ReflectionHelpers;
@@ -87,6 +91,19 @@ public class MainActivityTest {
 
         assertEquals(View.GONE, screen.get().findViewById(R.id.updatesButton).getVisibility());
         screen.pause().stop().destroy();
+    }
+
+    /** Since Android 13 the result can be shown as a notification only when the app has asked for it. */
+    @Test
+    @Config(sdk = 33)
+    public void asksForNotificationsWhenATestStartsOnAndroid13() throws Exception {
+        ActivityController<MainActivity> screen = openAndStartTest();
+
+        ShadowActivity.PermissionsRequest question = shadowOf(screen.get()).getLastRequestedPermission();
+        assertNotNull("the app has asked", question);
+        assertEquals(Manifest.permission.POST_NOTIFICATIONS, question.requestedPermissions[0]);
+        screen.pause().stop().destroy();
+        letTheSpeedTestReport();
     }
 
     /** The download would spoil the result, and the installation closes the app. */

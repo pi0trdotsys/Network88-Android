@@ -4,11 +4,13 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
+import android.os.Build;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -24,6 +26,10 @@ public class RotationTest {
 
     @Test
     public void aRunningTestSurvivesRotation() throws Exception {
+        if (Build.VERSION.SDK_INT >= 33) { // Otherwise the question about notifications covers the screen.
+            instrumentation.getUiAutomation().grantRuntimePermission(
+                    instrumentation.getTargetContext().getPackageName(), Manifest.permission.POST_NOTIFICATIONS);
+        }
         Activity activity = instrumentation.startActivitySync(
                 new Intent(instrumentation.getTargetContext(), MainActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
