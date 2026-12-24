@@ -56,7 +56,7 @@ Test przez około 20 sekund wykorzystuje całe łącze. Przy 100 Mb/s samo pobie
 
 ### Aktualizacja
 
-Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin. Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy Network88 może instalować aplikacje. Historia zostaje, a po aktualizacji aplikacja raz pokazuje, co nowego.
+Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin. Raz na dobę sprawdza też w tle, także gdy nikt jej nie otwiera, i wysyła jedno powiadomienie na wersję: z listą zmian i przyciskiem **Zaktualizuj**. Powiadomienia wyłączysz polem w oknie **Updates** (aktualizacje). Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy Network88 może instalować aplikacje. Historia zostaje, a po aktualizacji aplikacja raz pokazuje, co nowego.
 
 Możesz też sprawdzić to samodzielnie przyciskiem **Updates** (aktualizacje) na ekranie głównym, gdzie zostaje historia zmian. Aktualizacja i test prędkości nigdy nie działają jednocześnie.
 
@@ -112,7 +112,7 @@ Aplikacja trzyma wyniki w pliku `measurements.json` w swojej prywatnej pamięci,
 ## Prywatność
 
 - Wyniki, razem z lokalnym adresem IP, zostają w telefonie. Jeśli w telefonie włączona jest kopia zapasowa Androida, może je objąć. Nie ma konta ani analityki.
-- Aplikacja łączy się z trzema miejscami: z Cloudflare w trakcie testu, skąd pobiera i dokąd wysyła dane bez znaczenia, z google.com dla pingu i z GitHubem po listę wydań tego projektu oraz aktualizację, o którą poprosisz. Nie wysyła niczego o Tobie ani o wynikach; każde z tych miejsc widzi adres IP, jak każda strona.
+- Aplikacja łączy się z trzema miejscami: z Cloudflare w trakcie testu, skąd pobiera i dokąd wysyła dane bez znaczenia, z google.com dla pingu i z GitHubem po listę wydań tego projektu (po otwarciu aplikacji i raz na dobę w tle) oraz aktualizację, o którą poprosisz. Nie wysyła niczego o Tobie ani o wynikach; każde z tych miejsc widzi adres IP, jak każda strona.
 
 ## Technologie
 
