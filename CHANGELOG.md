@@ -9,6 +9,7 @@ The app shows the same descriptions before and after an update. A new version is
 - Rotating the phone or closing the app during a speed test no longer crashes it. After a rotation the test keeps running.
 - The app opens again on Android 7.1 and older.
 - An animated splash screen with the NullPointer Studio logo.
+- Once a day the app checks for a new version in the background and sends a notification with the changes and an "Update" button. The checkbox is in the "Updates" window. It needs Android 7.1 or newer.
 
 ## 2.1 (2026-07-08)
 
