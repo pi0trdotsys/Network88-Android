@@ -69,6 +69,16 @@ public class MainActivityTest {
         screen.pause().stop().destroy();
     }
 
+    /** The oldest version the app supports. It cannot read the animated splash icon, so it gets a still one. */
+    @Test
+    @Config(sdk = 21)
+    public void opensOnAndroid50() {
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
+
+        assertEquals(View.VISIBLE, screen.get().findViewById(R.id.runButton).getVisibility());
+        screen.pause().stop().destroy();
+    }
+
     /** Notification channels exist since Android 8.0, the app supports older versions. */
     @Test
     @Config(sdk = 25)
