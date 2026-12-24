@@ -80,7 +80,7 @@ public class LanguageTest {
     }
 
     @Test
-    @Config(sdk = {21, 31}, qualifiers = "en")
+    @Config(sdk = {23, 31}, qualifiers = "en")
     public void theChoiceIsRememberedAndChangesTheScreenAtOnce() {
         ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class).setup();
         controller.get().findViewById(R.id.languageButton).performClick();

@@ -32,8 +32,8 @@
     <string name="notif_channel_name">Wyniki testu prędkości</string>
     <string name="notif_channel_desc">Pokazuje wynik zakończonego testu prędkości</string>
     <string name="notif_title">Test prędkości zakończony</string>
-    <string name="notif_result">↓ %1$s  ·  ↑ %2$s Mb/s</string>
-    <string name="notif_result_ping">↓ %1$s  ·  ↑ %2$s Mb/s  ·  %3$s ms</string>
+    <string name="notif_result">"↓ %1$s  ·  ↑ %2$s Mb/s"</string>
+    <string name="notif_result_ping">"↓ %1$s  ·  ↑ %2$s Mb/s  ·  %3$s ms"</string>
     <string name="notif_open">Dotknij, żeby otworzyć Network88 i powtórzyć test.</string>
     <string name="verdict_blazing">⚡ Błyskawiczne połączenie</string>
     <string name="verdict_fast">🚀 Szybkie połączenie</string>
