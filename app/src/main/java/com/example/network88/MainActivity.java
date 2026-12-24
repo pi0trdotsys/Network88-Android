@@ -66,11 +66,12 @@ public class MainActivity extends AppCompatActivity {
         binding.historyButton.setOnClickListener(v ->
                 startActivity(new Intent(this, HistoryActivity.class)));
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
             updates = new UpdateDialogs(this, new UpdateTexts(false)); // English, like the rest of the app.
             binding.updatesButton.setOnClickListener(v -> updates.open());
         } else {
-            binding.updatesButton.setVisibility(View.GONE); // The updater uses a call added in Android 7.0.
+            // Older versions do not trust the server that GitHub sends the APK from (Let's Encrypt, ISRG Root X1).
+            binding.updatesButton.setVisibility(View.GONE);
         }
 
         restoreLastResult();

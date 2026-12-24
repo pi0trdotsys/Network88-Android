@@ -73,13 +73,16 @@ public class MainActivityTest {
     @Test
     @Config(sdk = 25)
     public void opensOnAndroid71() {
-        Robolectric.buildActivity(MainActivity.class).setup().pause().stop().destroy();
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
+
+        assertEquals(View.VISIBLE, screen.get().findViewById(R.id.updatesButton).getVisibility());
+        screen.pause().stop().destroy();
     }
 
-    /** Only the updates are missing there: they use a call added in Android 7.0. */
+    /** Only the updates are missing there: a new version could be found, but not downloaded. */
     @Test
-    @Config(sdk = 23)
-    public void opensOnAndroid6WithoutUpdates() {
+    @Config(sdk = 24)
+    public void opensOnAndroid70WithoutUpdates() {
         ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
 
         assertEquals(View.GONE, screen.get().findViewById(R.id.updatesButton).getVisibility());
