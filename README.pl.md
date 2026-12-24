@@ -29,7 +29,7 @@ Jeden przycisk mierzy pobieranie, wysyłanie i ping w około 20 sekund. Test uż
 
 Powiadomienie po teście:
 
-<img src="docs/screenshots/pl/notification.png" width="420" alt="Powiadomienie: da się używać, ale wolno, pobieranie 9,9 Mb/s, wysyłanie 9,5 Mb/s, dotknij, żeby otworzyć Network88 i powtórzyć test">
+<img src="docs/screenshots/pl/notification.png" width="420" alt="Powiadomienie: szybkie połączenie, pobieranie 53,0 Mb/s, wysyłanie 53,6 Mb/s, dotknij, żeby otworzyć Network88 i powtórzyć test">
 
 ## Funkcje
 
