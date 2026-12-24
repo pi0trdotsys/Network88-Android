@@ -54,7 +54,7 @@ A test uses the whole connection for about 20 seconds. At 100 Mbps the download 
 
 ### Update
 
-The app looks for a new version when you open it, at most every 6 hours. Before the update it lists every change since your version, including the versions you skipped. Then it downloads the APK, checks its SHA-256, package name, version and signature, and hands it to Android. The first time, Android asks whether Network88 may install apps. Your history stays, and after the update the app shows once what is new.
+The app looks for a new version when you open it, at most every 6 hours. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A checkbox in the **Updates** window turns the notifications off. Before the update it lists every change since your version, including the versions you skipped. Then it downloads the APK, checks its SHA-256, package name, version and signature, and hands it to Android. The first time, Android asks whether Network88 may install apps. Your history stays, and after the update the app shows once what is new.
 
 You can also check yourself with the **Updates** button on the main screen, where the history of changes is kept. An update and a speed test never run at the same time.
 
@@ -110,7 +110,7 @@ The app keeps the results in `measurements.json` in its private storage, the new
 ## Privacy
 
 - Results, with the local IP address, stay on the phone. If Android's own backup is turned on, it may include them. There is no account and no analytics.
-- The app connects to three places: Cloudflare during a test, where it downloads and sends meaningless data, google.com for the ping, and GitHub for the list of this project's releases and an update you ask for. It sends nothing about you or your results; each of them sees your IP address, like any website.
+- The app connects to three places: Cloudflare during a test, where it downloads and sends meaningless data, google.com for the ping, and GitHub for the list of this project's releases (when you open the app and about once a day in the background) and an update you ask for. It sends nothing about you or your results; each of them sees your IP address, like any website.
 
 ## Tech stack
 

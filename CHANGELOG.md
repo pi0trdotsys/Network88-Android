@@ -11,6 +11,7 @@ The app shows the same descriptions before and after an update. A new version is
 - Google Play Protect no longer blocks the installation as an app made for an older version of Android.
 - On Android 13 and newer the app asks whether it may show a notification with the result.
 - An animated splash screen with the NullPointer Studio logo.
+- Once a day the app checks for a new version in the background and sends a notification with the changes and an "Update" button. The checkbox is in the "Updates" window. It needs Android 7.1 or newer.
 
 ## 2.1 (2026-07-08)
 
