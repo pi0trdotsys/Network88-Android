@@ -303,12 +303,16 @@ public class MainActivity extends AppCompatActivity {
                 (address >> 24 & 0xff));
     }
 
-    /** Android 13 and newer shows notifications only with the user's consent. Without it the test works as usual. */
+    /**
+     * Android 13 and newer shows notifications only with the user's consent. Without it the test works as usual,
+     * and after a refusal the app does not ask again.
+     */
     private void askForNotifications() {
-        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this,
-                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this,
-                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, 0);
+        String permission = Manifest.permission.POST_NOTIFICATIONS;
+        if (Build.VERSION.SDK_INT >= 33
+                && ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED
+                && !ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
+            ActivityCompat.requestPermissions(this, new String[]{permission}, 0);
         }
     }
 

@@ -3,6 +3,7 @@ package com.example.network88;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
@@ -22,6 +23,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowActivity;
@@ -102,6 +104,20 @@ public class MainActivityTest {
         ShadowActivity.PermissionsRequest question = shadowOf(screen.get()).getLastRequestedPermission();
         assertNotNull("the app has asked", question);
         assertEquals(Manifest.permission.POST_NOTIFICATIONS, question.requestedPermissions[0]);
+        screen.pause().stop().destroy();
+        letTheSpeedTestReport();
+    }
+
+    /** A second refusal would be final for Android, and the question about new versions would then lead nowhere. */
+    @Test
+    @Config(sdk = 33)
+    public void doesNotAskAgainAfterARefusal() throws Exception {
+        shadowOf(RuntimeEnvironment.getApplication().getPackageManager())
+                .setShouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS, true);
+
+        ActivityController<MainActivity> screen = openAndStartTest();
+
+        assertNull("the app has not asked", shadowOf(screen.get()).getLastRequestedPermission());
         screen.pause().stop().destroy();
         letTheSpeedTestReport();
     }
