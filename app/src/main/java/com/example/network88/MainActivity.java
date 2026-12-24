@@ -15,6 +15,8 @@ import android.text.format.Formatter;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
@@ -31,6 +33,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.text.DateFormat;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -52,6 +55,11 @@ public class MainActivity extends AppCompatActivity {
     private final ExecutorService backgroundExecutor = Executors.newSingleThreadExecutor();
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(AppLanguage.wrap(base));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         AppSplash.show(this);
         super.onCreate(savedInstanceState);
@@ -67,12 +75,14 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, HistoryActivity.class)));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
-            updates = new UpdateDialogs(this, new UpdateTexts(false)); // English, like the rest of the app.
+            updates = new UpdateDialogs(this, new UpdateTexts(AppLanguage.isPolish(this)));
             binding.updatesButton.setOnClickListener(v -> updates.open());
         } else {
             // Older versions do not trust the server that GitHub sends the APK from (Let's Encrypt, ISRG Root X1).
             binding.updatesButton.setVisibility(View.GONE);
         }
+
+        binding.languageButton.setOnClickListener(v -> chooseLanguage());
 
         restoreLastResult();
 
@@ -98,14 +108,15 @@ public class MainActivity extends AppCompatActivity {
         binding.textDownloadValue.setText(formatSpeed(last.getDownloadMbps()));
         binding.textUploadValue.setText(formatSpeed(last.getUploadMbps()));
         binding.textPingValue.setText(last.getPingMs() >= 0
-                ? String.format(Locale.US, "%.0f %s", last.getPingMs(), getString(R.string.unit_ms))
+                ? getString(R.string.ping_time, AppLanguage.whole(this, last.getPingMs()))
                 : getString(R.string.value_placeholder));
         binding.textIpValue.setText(last.getIpAddress().isEmpty()
                 ? getString(R.string.value_placeholder) : last.getIpAddress());
         binding.textMaskValue.setText(last.getSubnetMask().isEmpty()
                 ? getString(R.string.value_placeholder) : last.getSubnetMask());
         binding.textStatus.setText(getString(R.string.status_last_result,
-                DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+                DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT,
+                                getResources().getConfiguration().locale)
                         .format(new Date(last.getTimestamp()))));
         binding.runButton.setText(R.string.run_test_again);
         updateGauge(last.getDownloadMbps(), SpeedTestManager.Phase.DOWNLOAD);
@@ -148,11 +159,11 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onError(SpeedTestManager.Phase phase, String message) {
+            public void onError(SpeedTestManager.Phase phase, SpeedTestManager.Problem problem) {
                 setTestingUi(false);
                 binding.textStatus.setText(R.string.status_idle);
-                Toast.makeText(MainActivity.this,
-                        getString(R.string.error_test, message), Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, problem == SpeedTestManager.Problem.INTERRUPTED
+                        ? R.string.error_interrupted : R.string.error_unreachable, Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -173,7 +184,7 @@ public class MainActivity extends AppCompatActivity {
                     return; // The screen was closed during the ping; the result is already in the history.
                 }
                 binding.textPingValue.setText(pingMs >= 0
-                        ? String.format(Locale.US, "%.0f %s", pingMs, getString(R.string.unit_ms))
+                        ? getString(R.string.ping_time, AppLanguage.whole(this, pingMs))
                         : getString(R.string.value_placeholder));
                 binding.textIpValue.setText(ip.isEmpty() ? getString(R.string.value_placeholder) : ip);
                 binding.textMaskValue.setText(mask.isEmpty() ? getString(R.string.value_placeholder) : mask);
@@ -190,7 +201,26 @@ public class MainActivity extends AppCompatActivity {
         binding.runButton.setAlpha(testing ? 0.55f : 1f);
         binding.updatesButton.setEnabled(!testing);
         binding.updatesButton.setAlpha(testing ? 0.55f : 1f);
+        binding.languageButton.setEnabled(!testing); // A new language opens the screen again, which would end the test.
+        binding.languageButton.setAlpha(testing ? 0.55f : 1f);
         AppUpdater.setBusy(testing); // A download would spoil the result, and installing would end the test.
+    }
+
+    private void chooseLanguage() {
+        String[] choices = {AppLanguage.SYSTEM, AppLanguage.POLISH, AppLanguage.ENGLISH};
+        String[] names = {getString(R.string.language_system),
+                getString(R.string.language_polish), getString(R.string.language_english)};
+        int current = Arrays.asList(choices).indexOf(AppLanguage.choice(this));
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.language)
+                .setSingleChoiceItems(names, current, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (which != current) {
+                        AppLanguage.choose(this, choices[which]);
+                        recreate();
+                    }
+                })
+                .show();
     }
 
     private static boolean updateInProgress() {
@@ -216,7 +246,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String formatSpeed(double mbps) {
-        return String.format(Locale.US, "%.1f", mbps);
+        return AppLanguage.decimal(this, mbps);
     }
 
     public boolean isOnline() {
@@ -322,9 +352,11 @@ public class MainActivity extends AppCompatActivity {
         if (manager == null) {
             return;
         }
-        String ping = pingMs >= 0 ? String.format(Locale.US, "  ·  %.0f ms", pingMs) : "";
-        String line = String.format(Locale.US, "↓ %.1f  ·  ↑ %.1f Mbps%s",
-                downloadMbps, uploadMbps, ping);
+        String line = pingMs >= 0
+                ? getString(R.string.notif_result_ping, formatSpeed(downloadMbps),
+                        formatSpeed(uploadMbps), AppLanguage.whole(this, pingMs))
+                : getString(R.string.notif_result, formatSpeed(downloadMbps), formatSpeed(uploadMbps));
+        String verdict = getString(verdictFor(downloadMbps));
 
         PendingIntent contentIntent = PendingIntent.getActivity(
                 this, 0,
@@ -334,11 +366,11 @@ public class MainActivity extends AppCompatActivity {
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setColor(ContextCompat.getColor(this, R.color.accent_download))
-                .setContentTitle(verdictFor(downloadMbps))
+                .setContentTitle(verdict)
                 .setContentText(line)
                 .setStyle(new NotificationCompat.BigTextStyle()
-                        .setBigContentTitle(verdictFor(downloadMbps))
-                        .bigText(line + "\nTap to open Network88 and test again."))
+                        .setBigContentTitle(verdict)
+                        .bigText(line + "\n" + getString(R.string.notif_open)))
                 .setAutoCancel(true)
                 .setContentIntent(contentIntent)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT);
@@ -346,12 +378,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /** A short human verdict on the connection, keyed off download speed. */
-    private static String verdictFor(double downloadMbps) {
-        if (downloadMbps >= 150) return "⚡ Blazing fast connection";
-        if (downloadMbps >= 50) return "🚀 Fast connection";
-        if (downloadMbps >= 15) return "✅ Solid connection";
-        if (downloadMbps >= 5) return "🐢 Usable, but slow";
-        return "⚠️ Very slow connection";
+    @StringRes
+    static int verdictFor(double downloadMbps) {
+        if (downloadMbps >= 150) return R.string.verdict_blazing;
+        if (downloadMbps >= 50) return R.string.verdict_fast;
+        if (downloadMbps >= 15) return R.string.verdict_solid;
+        if (downloadMbps >= 5) return R.string.verdict_slow;
+        return R.string.verdict_very_slow;
     }
 
     @Override

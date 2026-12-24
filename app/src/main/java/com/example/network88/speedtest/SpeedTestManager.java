@@ -41,12 +41,15 @@ public class SpeedTestManager {
 
     public enum Phase {DOWNLOAD, UPLOAD}
 
+    /** Why a test ended without a result; the screen has the words for it. */
+    public enum Problem {UNREACHABLE, INTERRUPTED}
+
     public interface Listener {
         void onProgress(Phase phase, float percent, double mbps);
 
         void onFinished(double downloadMbps, double uploadMbps);
 
-        void onError(Phase phase, String message);
+        void onError(Phase phase, Problem problem);
     }
 
     // Cloudflare Anycast endpoints: close to the user via CDN, HTTPS, high capacity.
@@ -87,7 +90,7 @@ public class SpeedTestManager {
                 double upload = measure(Phase.UPLOAD, UPLOAD_STREAMS, listener);
                 deliver(() -> listener.onFinished(download, upload));
             } catch (final MeasureException e) {
-                deliver(() -> listener.onError(e.phase, e.getMessage()));
+                deliver(() -> listener.onError(e.phase, e.problem));
             }
         });
     }
@@ -150,12 +153,12 @@ public class SpeedTestManager {
             }
 
             if (!anyData.get()) {
-                throw new MeasureException(phase, "Could not reach the test server");
+                throw new MeasureException(phase, Problem.UNREACHABLE);
             }
             return round2(mbps);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new MeasureException(phase, "Test interrupted");
+            throw new MeasureException(phase, Problem.INTERRUPTED);
         } finally {
             // Also after an interruption: a closed screen must not keep using the connection.
             running.set(false);
@@ -269,10 +272,12 @@ public class SpeedTestManager {
     /** Signals a fatal error for a phase, carrying which phase failed. */
     private static final class MeasureException extends Exception {
         final Phase phase;
+        final Problem problem;
 
-        MeasureException(Phase phase, String message) {
-            super(message);
+        MeasureException(Phase phase, Problem problem) {
+            super(problem.name());
             this.phase = phase;
+            this.problem = problem;
         }
     }
 }

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Ustawienia</string>
+    <string name="run_test">Uruchom test prędkości</string>
+    <string name="run_test_again">Powtórz test</string>
+    <string name="test">TEST</string>
+    <string name="subtitle_home">Sprawdź prędkość swojego łącza</string>
+    <string name="tagline">Test prędkości na nowo</string>
+    <string name="label_download">Pobieranie</string>
+    <string name="label_upload">Wysyłanie</string>
+    <string name="unit_mbps">Mb/s</string>
+    <string name="speed">%1$s Mb/s</string>
+    <string name="label_ip">Adres IP</string>
+    <string name="label_mask">Maska podsieci</string>
+    <string name="label_ping">Ping (google.com)</string>
+    <string name="gauge_ready">Gotowe</string>
+    <string name="status_idle">Można zaczynać</string>
+    <string name="status_download">Mierzę pobieranie…</string>
+    <string name="status_upload">Mierzę wysyłanie…</string>
+    <string name="status_done">Test zakończony</string>
+    <string name="status_last_result">Ostatni wynik · %1$s</string>
+    <string name="history">Historia</string>
+    <string name="view_history">Historia pomiarów</string>
+    <string name="updates">Aktualizacje</string>
+    <string name="language">Język</string>
+    <string name="language_system">Jak w telefonie</string>
+    <string name="title_history">Historia pomiarów</string>
+    <string name="history_empty">Nie ma jeszcze pomiarów.\nUruchom test, a wynik pojawi się tutaj.</string>
+    <string name="history_address">IP %1$s · Maska %2$s</string>
+    <string name="clear_history">Wyczyść historię</string>
+    <string name="history_cleared">Historia wyczyszczona</string>
+    <string name="notif_channel_name">Wyniki testu prędkości</string>
+    <string name="notif_channel_desc">Pokazuje wynik zakończonego testu prędkości</string>
+    <string name="notif_title">Test prędkości zakończony</string>
+    <string name="notif_result">"↓ %1$s  ·  ↑ %2$s Mb/s"</string>
+    <string name="notif_result_ping">"↓ %1$s  ·  ↑ %2$s Mb/s  ·  %3$s ms"</string>
+    <string name="notif_open">Dotknij, żeby otworzyć Network88 i powtórzyć test.</string>
+    <string name="verdict_blazing">⚡ Błyskawiczne połączenie</string>
+    <string name="verdict_fast">🚀 Szybkie połączenie</string>
+    <string name="verdict_solid">✅ Solidne połączenie</string>
+    <string name="verdict_slow">🐢 Da się używać, ale wolno</string>
+    <string name="verdict_very_slow">⚠️ Bardzo wolne połączenie</string>
+    <string name="error_offline">Brak połączenia. Połącz telefon z siecią i spróbuj ponownie.</string>
+    <string name="error_unreachable">Test się nie udał: brak połączenia z serwerem testowym</string>
+    <string name="error_interrupted">Test się nie udał: został przerwany</string>
+</resources>

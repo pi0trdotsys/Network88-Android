@@ -1,30 +1,32 @@
 <resources>
-    <string name="app_name">Network88</string>
+    <string name="app_name" translatable="false">Network88</string>
     <string name="action_settings">Settings</string>
-    <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
+    <!-- Left over from the project template; no screen shows them. -->
+    <string name="first_fragment_label" translatable="false">First Fragment</string>
+    <string name="second_fragment_label" translatable="false">Second Fragment</string>
+    <string name="next" translatable="false">Next</string>
+    <string name="previous" translatable="false">Previous</string>
 
-    <string name="hello_first_fragment">Hello first fragment</string>
-    <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
+    <string name="hello_first_fragment" translatable="false">Hello first fragment</string>
+    <string name="hello_second_fragment" translatable="false">Hello second fragment. Arg: %1$s</string>
     <string name="run_test">Run speed test</string>
     <string name="run_test_again">Run test again</string>
     <string name="test">TEST</string>
 
     <!-- Home screen -->
-    <string name="title_home">Network88</string>
+    <string name="title_home" translatable="false">Network88</string>
     <string name="subtitle_home">Test your connection speed</string>
     <string name="tagline">Speed test, reimagined</string>
     <string name="label_download">Download</string>
     <string name="label_upload">Upload</string>
     <string name="unit_mbps">Mbps</string>
-    <string name="unit_ms">ms</string>
-    <string name="value_placeholder">—</string>
+    <string name="speed">%1$s Mbps</string>
+    <string name="ping_time" translatable="false">%1$s ms</string>
+    <string name="value_placeholder" translatable="false">—</string>
     <string name="label_ip">IP address</string>
     <string name="label_mask">Subnet mask</string>
     <string name="label_ping">Ping (google.com)</string>
+    <string name="gauge_ready">Ready</string>
     <string name="status_idle">Ready to test</string>
     <string name="status_download">Measuring download…</string>
     <string name="status_upload">Measuring upload…</string>
@@ -33,11 +35,19 @@
     <string name="history">History</string>
     <string name="view_history">View history</string>
     <string name="updates">Updates</string>
+
+    <!-- Language: Polish on a Polish phone and English on any other, or the one chosen here. -->
+    <string name="language">Language</string>
+    <string name="language_system">Same as the phone</string>
+    <string name="language_polish" translatable="false">Polski</string>
+    <string name="language_english" translatable="false">English</string>
+
     <string name="studio" translatable="false">NullPointer Studio</string>
 
     <!-- History screen -->
     <string name="title_history">Measurement history</string>
     <string name="history_empty">No measurements yet.\nRun a test to see it here.</string>
+    <string name="history_address">IP %1$s · Mask %2$s</string>
     <string name="clear_history">Clear history</string>
     <string name="history_cleared">History cleared</string>
 
@@ -45,8 +55,17 @@
     <string name="notif_channel_name">Speed test results</string>
     <string name="notif_channel_desc">Shows the result of a completed speed test</string>
     <string name="notif_title">Speed test complete</string>
+    <string name="notif_result">"↓ %1$s  ·  ↑ %2$s Mbps"</string>
+    <string name="notif_result_ping">"↓ %1$s  ·  ↑ %2$s Mbps  ·  %3$s ms"</string>
+    <string name="notif_open">Tap to open Network88 and test again.</string>
+    <string name="verdict_blazing">⚡ Blazing fast connection</string>
+    <string name="verdict_fast">🚀 Fast connection</string>
+    <string name="verdict_solid">✅ Solid connection</string>
+    <string name="verdict_slow">🐢 Usable, but slow</string>
+    <string name="verdict_very_slow">⚠️ Very slow connection</string>
 
     <!-- Errors -->
     <string name="error_offline">No connection found. Connect your device and try again.</string>
-    <string name="error_test">Test failed: %1$s</string>
+    <string name="error_unreachable">Test failed: could not reach the test server</string>
+    <string name="error_interrupted">Test failed: it was interrupted</string>
 </resources>

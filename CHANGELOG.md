@@ -6,6 +6,7 @@ The app shows the same descriptions before and after an update. A new version is
 
 - Update from inside the app (Android 7.1 or newer): a new version is offered with the full list of changes, downloaded, checked and installed in place. Your history stays.
 - "Updates" on the main screen checks for a new version on demand and shows the history of changes.
+- The app is in Polish and English. It follows the language of your phone, and the new "Language" button on the main screen lets you choose one yourself. Your history stays and is shown in both languages.
 - Rotating the phone or closing the app during a speed test no longer crashes it. After a rotation the test keeps running.
 - The app opens again on Android 7.1 and older.
 - An animated splash screen with the NullPointer Studio logo.

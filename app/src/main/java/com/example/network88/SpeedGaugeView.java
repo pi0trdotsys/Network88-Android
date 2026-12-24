@@ -36,8 +36,8 @@ public class SpeedGaugeView extends View {
 
     private float progress = 0f;            // 0..1 currently drawn
     private String value = "—";
-    private String unit = "Mbps";
-    private String label = "Ready";
+    private final String unit = getResources().getString(R.string.unit_mbps);
+    private String label = getResources().getString(R.string.gauge_ready);
     private int startColor = 0xFF4F8CFF;
     private int endColor = 0xFF33D69F;
 
@@ -151,6 +151,6 @@ public class SpeedGaugeView extends View {
         float valueY = cy + valuePaint.getTextSize() / 3f;
         canvas.drawText(value, cx, valueY, valuePaint);
         canvas.drawText(unit, cx, valueY + 26 * d, unitPaint);
-        canvas.drawText(label.toUpperCase(), cx, cy - radius / 2.1f, labelPaint);
+        canvas.drawText(label.toUpperCase(getResources().getConfiguration().locale), cx, cy - radius / 2.1f, labelPaint);
     }
 }
