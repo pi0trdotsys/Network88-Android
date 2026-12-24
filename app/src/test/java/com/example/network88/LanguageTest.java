@@ -121,7 +121,7 @@ public class LanguageTest {
                 ReflectionHelpers.ClassParameter.from(double.class, 18.6),
                 ReflectionHelpers.ClassParameter.from(double.class, 12.0));
 
-        NotificationManager manager = (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
+        NotificationManager manager = (NotificationManager) screen.getSystemService(Context.NOTIFICATION_SERVICE);
         Notification notification = manager.getActiveNotifications()[0].getNotification();
         assertEquals("🚀 Szybkie połączenie", notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString());
         assertEquals("↓ 94,2  ·  ↑ 18,6 Mb/s  ·  12 ms", notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString());
