@@ -24,7 +24,7 @@
         <activity
             android:name="com.example.network88.MainActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
-            android:theme="@style/Theme.NetworkAnalyzer.NoActionBar"
+            android:theme="@style/Theme.App.Splash"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
