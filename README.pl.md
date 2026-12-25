@@ -134,7 +134,7 @@ Kod jest w `app/src/main/java/com/example/network88/`.
 | `data/` | wyniki i plik historii |
 | `HistoryActivity.java`, `HistoryAdapter.java` | ekran historii |
 | `update/` | aktualizacje z wnętrza aplikacji |
-| [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji, po angielsku; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
+| [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji, nowe po polsku i po angielsku; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
 
 Pierwsze polecenie uruchamia testy, także ten, że każdy tekst jest w obu językach, i Android Lint; GitHub Actions robi to samo przy każdej zmianie. Drugie wymaga podłączonego, odblokowanego telefonu albo emulatora z internetem i obraca też ekran w trakcie prawdziwego testu:
 
@@ -143,7 +143,7 @@ Pierwsze polecenie uruchamia testy, także ten, że każdy tekst jest w obu jęz
 ./gradlew connectedDebugAndroidTest
 ```
 
-Żeby wydać wersję, podnieś `versionName` i `versionCode` w `app/build.gradle`, opisz zmiany w `CHANGELOG.md`, scal i uruchom workflow **Release** w GitHub Actions.
+Żeby wydać wersję, podnieś `versionName` i `versionCode` w `app/build.gradle`, opisz zmiany w `CHANGELOG.md` (po polsku, a pod `### English` po angielsku), scal i uruchom workflow **Release** w GitHub Actions.
 
 ## Status projektu
 

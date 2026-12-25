@@ -1,8 +1,18 @@
 # Changelog
 
-The app shows the same descriptions before and after an update. A new version is a new section at the top, written for the people who use the app.
+The app shows the same descriptions before and after an update. Each new version is described in Polish first and then, under "English", in English. The app shows the part in its own language. A new version is a new section at the top, written for the people who use the app.
 
 ## 2.2
+
+- Aktualizacje z wnętrza aplikacji (Android 7.1 lub nowszy): nowa wersja z pełną listą zmian, pobierana, sprawdzana i instalowana na miejscu. Twoja historia pomiarów zostaje.
+- „Aktualizacje” na głównym ekranie: sprawdzanie nowej wersji na żądanie i historia zmian.
+- Aplikacja jest po polsku i po angielsku. Język jest taki jak w telefonie, a nowym przyciskiem „Język” na głównym ekranie możesz wybrać inny. Historia pomiarów zostaje i jest w obu językach.
+- Obrócenie telefonu albo zamknięcie aplikacji w trakcie testu prędkości nie powoduje już awarii. Po obróceniu test trwa dalej.
+- Aplikacja znów otwiera się na Androidzie 7.1 i starszych.
+- Animowany ekran startowy z logo NullPointer Studio.
+- Aplikacja raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Pole wyboru jest w oknie „Aktualizacje”. Wymaga Androida 7.1 lub nowszego.
+
+### English
 
 - Update from inside the app (Android 7.1 or newer): a new version is offered with the full list of changes, downloaded, checked and installed in place. Your history stays.
 - "Updates" on the main screen checks for a new version on demand and shows the history of changes.
