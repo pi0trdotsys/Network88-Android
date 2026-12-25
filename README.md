@@ -143,7 +143,7 @@ The first command runs the tests, also that every text exists in both languages,
 ./gradlew connectedDebugAndroidTest
 ```
 
-To release a version, raise `versionName` and `versionCode` in `app/build.gradle`, describe the changes in `CHANGELOG.md`, merge, and run the **Release** workflow in GitHub Actions.
+To release a version, raise `versionName` and `versionCode` in `app/build.gradle`, describe the changes in `CHANGELOG.md` (in Polish, then in English under `### English`), merge, and run the **Release** workflow in GitHub Actions.
 
 ## Project status
 
