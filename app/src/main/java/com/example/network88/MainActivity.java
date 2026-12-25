@@ -1,10 +1,12 @@
 package com.example.network88;
 
+import android.Manifest;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.DhcpInfo;
 import android.net.NetworkInfo;
@@ -18,6 +20,7 @@ import android.widget.Toast;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 
@@ -131,6 +134,7 @@ public class MainActivity extends AppCompatActivity {
             updates.open(); // Its download would spoil the result, and the installation would end the test.
             return;
         }
+        askForNotifications();
         setTestingUi(true);
         binding.textStatus.setText(R.string.status_download);
         binding.textDownloadValue.setText(R.string.value_placeholder);
@@ -327,6 +331,19 @@ public class MainActivity extends AppCompatActivity {
                 (address >> 8 & 0xff),
                 (address >> 16 & 0xff),
                 (address >> 24 & 0xff));
+    }
+
+    /**
+     * Android 13 and newer shows notifications only with the user's consent. Without it the test works as usual,
+     * and after a refusal the app does not ask again.
+     */
+    private void askForNotifications() {
+        String permission = Manifest.permission.POST_NOTIFICATIONS;
+        if (Build.VERSION.SDK_INT >= 33
+                && ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED
+                && !ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
+            ActivityCompat.requestPermissions(this, new String[]{permission}, 0);
+        }
     }
 
     private void createNotificationChannel() {
