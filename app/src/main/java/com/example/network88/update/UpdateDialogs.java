@@ -164,8 +164,8 @@ public final class UpdateDialogs implements AppUpdater.Listener {
         for (UpdateFeed.Release r : releases) {
             if (out.length() > 0) out.append("\n");
             line(out, texts.version(r.version, r.date), new StyleSpan(Typeface.BOLD));
-            if (r.changes.isEmpty()) line(out, texts.noChanges(), null);
-            for (UpdateFeed.Line l : r.changes) {
+            if (texts.changes(r).isEmpty()) line(out, texts.noChanges(), null);
+            for (UpdateFeed.Line l : texts.changes(r)) {
                 if (l.kind == UpdateFeed.Kind.ITEM) line(out, "•  " + l.text, new LeadingMarginSpan.Standard(0, indent));
                 else line(out, l.text, l.kind == UpdateFeed.Kind.HEADING ? new StyleSpan(Typeface.BOLD) : null);
             }
