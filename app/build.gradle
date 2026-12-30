@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    compileSdk 31
+    compileSdk 36
     defaultConfig {
         applicationId "com.example.networkanalyzer"
         minSdk 21
-        targetSdk 31
+        targetSdk 35
         versionCode 6
         versionName "2.2"
 
@@ -35,7 +35,7 @@ android {
 }
 
 dependencies {
-    implementation "androidx.core:core-splashscreen:1.0.1"
+    implementation "androidx.core:core-splashscreen:1.2.0"
     implementation(platform("com.squareup.okhttp3:okhttp-bom:4.9.0"))
     implementation("com.squareup.okhttp3:okhttp")
     implementation("com.squareup.okhttp3:logging-interceptor")
